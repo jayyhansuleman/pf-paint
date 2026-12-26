@@ -246,7 +246,7 @@ void colourPicker(Picture &img) {
 char RelationToLine(Position P, Position La, Position Lb) {
     //Up = Left = L
     //Down = Right = R
-    
+
     long long n = 0;
     int range = 300;
     Position greaters, lessers;
@@ -274,4 +274,8 @@ char RelationToLine(Position P, Position La, Position Lb) {
         return 'R';
     }
     return 'O';
+}
+
+void Fill(Picture &img, Position P, colour col) {
+    
 }

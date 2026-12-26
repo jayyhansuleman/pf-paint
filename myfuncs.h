@@ -35,6 +35,7 @@ void drawMultiNumbersChar(Picture &img, int posX, int posY, int fontsize, colour
 void drawMultiNumbersInt(Picture &img, int posX, int posY, int fontsize, colour col, int score);
 
 void colourPicker(Picture &img);
+void Fill(Picture &img, Position At, Position Bt, Position Ct, colour col);
 
 char RelationToLine(Position P, Position La, Position Lb); //Up = Left = L ... Down = Right = R
 

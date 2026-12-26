@@ -108,10 +108,6 @@ void triangle(Picture &img, Position At, Position Bt, Position Ct, colour col) {
     line(img, Ct, At, col);
 }
 
-void Fill(Picture &img, Position P, colour col) {
-    
-}
-
 void circle(Picture &img, Position start, Position end, colour col) {
     int y = 0;
     int x = 0;
@@ -149,6 +145,54 @@ void circle(Picture &img, Position start, Position end, colour col) {
     }
 }
 
-void arc(Picture &img, Position At, Position Bt, Position Ct, colour col) {
+void arc(Picture &img, Position start, Position end, Position Ct, colour col) {
+    int y = 0;
+    int x = 0;
+    long long n = 0;
+    int range = 300;
+
+    bool cond;
+    if (RelationToLine(Ct, start, end) == 'R') {cond = true;}
+    else cond = false;
+
+    int rad  = (int)(sqrt((start.x - end.x)*(start.x - end.x) + (start.y - end.y)*(start.y - end.y)) / 2);
+    Position mini, maxi;
+    mini.x = (start.x + end.x) / 2;
+    maxi.x = (start.x + end.x) / 2;
     
+    mini.y = (start.y + end.y) / 2;
+    maxi.y = (start.y + end.y) / 2;
+    if (cond) {
+        maxi.x += rad / 2;
+        maxi.y += rad / 2;
+        
+        mini.x -= rad;
+        mini.y -= rad;
+    }
+    else {
+        maxi.x += rad;
+        maxi.y += rad;
+        
+        mini.x -= rad / 2;
+        mini.y -= rad / 2;
+    }
+
+    x = mini.x;
+    y = mini.y;
+
+    while (x <= maxi.x) {
+        while (y <= maxi.y) {
+            if (x >= 0 && y >= 0 && x < img.W && y < img.H) {
+                n = (long long)(x - start.x) * (x - end.x) + (long long)(y - start.y) * (y - end.y);
+                if (n > -1*range && n < range) {
+                    img.pic[y][x][g] =  col.g;
+                    img.pic[y][x][b] =  col.b;
+                    img.pic[y][x][r] =  col.r;
+                }
+            }
+            y += 1;
+        }
+        y = mini.y;
+        x += 1;
+    }
 }

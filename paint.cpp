@@ -183,7 +183,7 @@ int main() {
         if (TriangleMode && is_key_pressed('C')) {
             C = get_mouse_pos();
             cout << "Less go\n";
-            triangle(img,A,B,C,current_col);
+            arc(img,A,B,C,current_col);
             //triangleFill(img, A, B, C, current_col);
             TriangleMode = false;
         }
