@@ -21,7 +21,6 @@ stretch
 scale
 crop
 circle
-triangle
 border
 frame
 mirror
@@ -93,22 +92,21 @@ void rectangle(Picture &img, Position start, Position end, colour col) {
         greaters.y = end.y;
         lessers.y = start.y;
     }
-    int thickness, length;
-    length = 1 + greaters.y - lessers.y;
-    thickness = 1 + greaters.x - lessers.x;
-    cout << "Length: " << length << "\nThickness: " << thickness << "\n";
-
-    drawVerticalLine(img, lessers.x, greaters.y, length, thickness, col);
+    int height, length;
+    height = 1 + greaters.y - lessers.y;
+    length = 1 + greaters.x - lessers.x;
+    drawHorizontalLine(img, lessers.x, lessers.y, length, 3, col);
+    drawHorizontalLine(img, lessers.x, greaters.y, length, 3, col);
+    drawVerticalLine(img, lessers.x, greaters.y, height, 3, col);
+    drawVerticalLine(img, greaters.x, greaters.y, height, 3, col);
 }
 
 void triangle(Picture &img, Position At, Position Bt, Position Ct, colour col) {
     line(img, At, Bt, col);
     line(img, Ct, Bt, col);
-    line(img, Ct, Bt, col);
+    line(img, Ct, At, col);
 }
 
-void triangleFill(Picture &img, Position At, Position Bt, Position Ct, colour col) {
-    //https://www.baeldung.com/cs/check-if-point-is-in-2d-triangle
-    double area_og = (double)((At.x * (Bt.y - Ct.y)) + (Bt.x * (Ct.y - At.y)) + (Ct.x * (At.y - Bt.y))) / 2.0; 
-
+void Fill(Picture &img, Position P, colour col) {
+    
 }

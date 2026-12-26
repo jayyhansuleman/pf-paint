@@ -9,6 +9,6 @@
 void line(Picture &img, Position start, Position end, colour col);
 void rectangle(Picture &img, Position start, Position end, colour col);
 void triangle(Picture &img, Position A, Position B, Position C, colour col);
-void triangleFill(Picture &img, Position At, Position Bt, Position Ct, colour col);
+void Fill(Picture &img, Position At, Position Bt, Position Ct, colour col);
 
 #endif

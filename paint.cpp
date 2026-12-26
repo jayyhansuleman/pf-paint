@@ -30,6 +30,9 @@ int main() {
 
     bool first = false;
     bool ColourPickerMode = false;
+    bool RectangleMode = false;
+    bool TriangleMode = false;
+    bool FillMode = false;
 
     int y = 0;
     int x = 0;
@@ -161,22 +164,39 @@ int main() {
                 dy++;
             }
         }
-        if (is_key_pressed('L')) {
-            first = true;
+        if (is_key_pressed('R')) {
+            RectangleMode = true;
             cout << "ENTERED RECTANGLE MODE\n";
         }
-        if (first && is_key_pressed('A')) {
+        if (is_key_pressed('T')) {
+            TriangleMode = true;
+            cout << "ENTERED TRIANGLE MODE\n";
+        }
+        if (TriangleMode && is_key_pressed('A')) {
             A = get_mouse_pos();
             cout << "Got first\n";
         }
-        if (first && is_key_pressed('B')) {
+        if (TriangleMode && is_key_pressed('B')) {
             B = get_mouse_pos();
-            cout << "Got first\n";
+            cout << "Got sec\n";
         }
-        if (first && is_key_pressed('C')) {
+        if (TriangleMode && is_key_pressed('C')) {
             C = get_mouse_pos();
             cout << "Less go\n";
-            triangle(img, A, B, C, current_col);
+            triangle(img,A,B,C,current_col);
+            //triangleFill(img, A, B, C, current_col);
+            TriangleMode = false;
+        }
+        if (RectangleMode && is_key_pressed('A')) {
+            A = get_mouse_pos();
+            cout << "Got first\n";
+        }
+        if (RectangleMode && is_key_pressed('B')) {
+            B = get_mouse_pos();
+            cout << "Less go\n";
+            rectangle(img,A,B,current_col);
+            //triangleFill(img, A, B, C, current_col);
+            RectangleMode = false;
         }
     }
 
