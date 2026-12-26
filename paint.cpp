@@ -118,7 +118,7 @@ int main() {
                 << (int)img.pic[pos.y][pos.x][r] << ", " << (int)img.pic[pos.y][pos.x][g] << ", " 
                 << (int)img.pic[pos.y][pos.x][b] << "\n";
         }
-        if (is_mouse_left_down() && get_mouse_pos().x >= 10 && get_mouse_pos().x < 60 && get_mouse_pos().y >= 10 && get_mouse_pos().y < 80) {
+        if (!ColourPickerMode && is_mouse_left_down() && get_mouse_pos().x >= 10 && get_mouse_pos().x < 60 && get_mouse_pos().y >= 10 && get_mouse_pos().y < 80) {
             temp = img;
             colourPicker(img);
             ColourPickerMode = true;
@@ -131,6 +131,11 @@ int main() {
                 img = temp;
                 ColourPickerMode ^= ColourPickerMode;
                 cout << img.H << img.W;
+            }
+            if (is_key_pressed(256)) {
+                cout << "Leaving Colour Picker Mode\n";
+                img = temp;
+                ColourPickerMode ^= ColourPickerMode;
             }
         }
 
