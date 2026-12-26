@@ -162,7 +162,7 @@ int main() {
         }
         if (is_key_pressed('L')) {
             first = true;
-            cout << "ENTERED LINE MODE\n";
+            cout << "ENTERED RECTANGLE MODE\n";
         }
         if (first && is_key_pressed('A')) {
             start = get_mouse_pos();
@@ -171,7 +171,7 @@ int main() {
         if (first && is_key_pressed('B')) {
             end = get_mouse_pos();
             cout << "Less go\n";
-            line(img, start, end, current_col);
+            rectangle(img, start, end, current_col);
         }
     }
 

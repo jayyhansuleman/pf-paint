@@ -28,7 +28,6 @@ mirror
 text
 shape
 arc
-line
 read_number
 tint
 grey
@@ -69,12 +68,36 @@ void line(Picture &img, Position start, Position end, colour col) {
                 img.pic[y][x][g] =  col.g;
                 img.pic[y][x][b] =  col.b;
                 img.pic[y][x][r] =  col.r;
-                cout << "True!";
             }
             y += 1;
         }
         y = lessers.y;
         x += 1;
     }
-    cout << "Line drawn!\n";
 } 
+
+void rectangle(Picture &img, Position start, Position end, colour col) {
+    Position greaters, lessers;
+    if (start.x >= end.x) {
+        greaters.x = start.x;
+        lessers.x = end.x;
+    }
+    else {
+        greaters.x = end.x;
+        lessers.x = start.x;
+    }
+    if (start.y >= end.y) {
+        greaters.y = start.y;
+        lessers.y = end.y;
+    }
+    else {
+        greaters.y = end.y;
+        lessers.y = start.y;
+    }
+    int thickness, length;
+    length = 1 + greaters.y - lessers.y;
+    thickness = 1 + greaters.x - lessers.x;
+    cout << "Length: " << length << "\nThickness: " << thickness << "\n";
+
+    drawVerticalLine(img, lessers.x, greaters.y, length, thickness, col);
+}
