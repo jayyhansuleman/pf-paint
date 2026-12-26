@@ -5,6 +5,7 @@
 
 #include "picture.h"
 #include "my_colours.h"
+#include "helper.h"
 
 inline int g = 1, b = 2, r = 0;
 
@@ -34,5 +35,7 @@ void drawMultiNumbersChar(Picture &img, int posX, int posY, int fontsize, colour
 void drawMultiNumbersInt(Picture &img, int posX, int posY, int fontsize, colour col, int score);
 
 void colourPicker(Picture &img);
+
+char RelationToLine(Position P, Position La, Position Lb); //Up = Left = L ... Down = Right = R
 
 #endif

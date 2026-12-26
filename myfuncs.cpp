@@ -242,3 +242,36 @@ void colourPicker(Picture &img) {
         x++;
     }
 }
+
+char RelationToLine(Position P, Position La, Position Lb) {
+    //Up = Left = L
+    //Down = Right = R
+    
+    long long n = 0;
+    int range = 300;
+    Position greaters, lessers;
+    if (La.x >= Lb.x) {
+        greaters.x = La.x;
+        lessers.x = Lb.x;
+    }
+    else {
+        greaters.x = Lb.x;
+        lessers.x = La.x;
+    }
+    if (La.y >= Lb.y) {
+        greaters.y = La.y;
+        lessers.y = Lb.y;
+    }
+    else {
+        greaters.y = Lb.y;
+        lessers.y = La.y;
+    }
+    n = ((La.y - Lb.y)*P.x)+((Lb.x - La.x)*P.y) - ((Lb.x*La.y) - (La.x*Lb.y));
+    if (n > range) {
+        return 'L';
+    }
+    else if (n < -1*range) {
+        return 'R';
+    }
+    return 'O';
+}
