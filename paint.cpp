@@ -171,7 +171,7 @@ int main() {
         if (first && is_key_pressed('B')) {
             end = get_mouse_pos();
             cout << "Less go\n";
-            line(img, start, end, my_black);
+            line(img, start, end, current_col);
         }
     }
 

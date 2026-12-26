@@ -39,13 +39,33 @@ red
 void line(Picture &img, Position start, Position end, colour col) {
     int y = 0;
     int x = 0;
-    int n = 0;
-    cout << "Coordinates: (" << start.x << ", " << start.y << "), ("  << end.x << ", " << end.y << ")\n";
+    long long n = 0;
+    int range = 300;
 
-    while (x < img.W) {
-        while (y < img.H) {
+    cout << "Coordinates: (" << start.x << ", " << start.y << "), ("  << end.x << ", " << end.y << ")\n";
+    Position greaters, lessers;
+    if (start.x >= end.x) {
+        greaters.x = start.x;
+        lessers.x = end.x;
+    }
+    else {
+        greaters.x = end.x;
+        lessers.x = start.x;
+    }
+    if (start.y >= end.y) {
+        greaters.y = start.y;
+        lessers.y = end.y;
+    }
+    else {
+        greaters.y = end.y;
+        lessers.y = start.y;
+    }
+    x = lessers.x;
+    y = lessers.y;
+    while (x <= greaters.x) {
+        while (y <= greaters.y) {
             n = ((start.y - end.y)*x)+((end.x - start.x)*y) - ((end.x*start.y) - (start.x*end.y));
-            if (n == 0) {
+            if (n > -1*range && n < range) {
                 img.pic[y][x][g] =  col.g;
                 img.pic[y][x][b] =  col.b;
                 img.pic[y][x][r] =  col.r;
@@ -53,7 +73,7 @@ void line(Picture &img, Position start, Position end, colour col) {
             }
             y += 1;
         }
-        y = 0;
+        y = lessers.y;
         x += 1;
     }
     cout << "Line drawn!\n";
