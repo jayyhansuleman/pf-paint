@@ -11,6 +11,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <vector>
+#include <cmath>
 
 #include <raylib.h>
 
@@ -61,7 +62,7 @@ void line(Picture &img, Position start, Position end, colour col) {
     y = lessers.y;
     while (x <= greaters.x) {
         while (y <= greaters.y) {
-            n = ((start.y - end.y)*x)+((end.x - start.x)*y) - ((end.x*start.y) - (start.x*end.y));
+            n = (long long)((start.y - end.y)*x)+((end.x - start.x)*y) - (long long)((end.x*start.y) - (start.x*end.y));
             if (n > -1*range && n < range) {
                 img.pic[y][x][g] =  col.g;
                 img.pic[y][x][b] =  col.b;
@@ -108,5 +109,46 @@ void triangle(Picture &img, Position At, Position Bt, Position Ct, colour col) {
 }
 
 void Fill(Picture &img, Position P, colour col) {
+    
+}
+
+void circle(Picture &img, Position start, Position end, colour col) {
+    int y = 0;
+    int x = 0;
+    long long n = 0;
+    int range = 300;
+
+    int rad  = (int)(sqrt((start.x - end.x)*(start.x - end.x) + (start.y - end.y)*(start.y - end.y)) / 2);
+    Position mini, maxi;
+    mini.x = (start.x + end.x) / 2;
+    maxi.x = mini.x;
+    maxi.x += rad;
+    mini.x -= rad;
+    mini.y = (start.y + end.y) / 2;
+    maxi.y = mini.y;
+    maxi.y += rad;
+    mini.y -= rad;
+
+    x = mini.x;
+    y = mini.y;
+
+    while (x <= maxi.x) {
+        while (y <= maxi.y) {
+            if (x >= 0 && y >= 0 && x < img.W && y < img.H) {
+                n = (long long)(x - start.x) * (x - end.x) + (long long)(y - start.y) * (y - end.y);
+                if (n > -1*range && n < range) {
+                    img.pic[y][x][g] =  col.g;
+                    img.pic[y][x][b] =  col.b;
+                    img.pic[y][x][r] =  col.r;
+                }
+            }
+            y += 1;
+        }
+        y = mini.y;
+        x += 1;
+    }
+}
+
+void arc(Picture &img, Position At, Position Bt, Position Ct, colour col) {
     
 }

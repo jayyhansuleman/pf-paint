@@ -194,7 +194,7 @@ int main() {
         if (RectangleMode && is_key_pressed('B')) {
             B = get_mouse_pos();
             cout << "Less go\n";
-            rectangle(img,A,B,current_col);
+            circle(img,A,B,current_col);
             //triangleFill(img, A, B, C, current_col);
             RectangleMode = false;
         }
