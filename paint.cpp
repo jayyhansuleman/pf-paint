@@ -24,6 +24,7 @@ int main() {
     Position pos;
     Position start;
     Position end;
+    Position A, B, C;
 
     colour current_col = my_black;
 
@@ -165,13 +166,17 @@ int main() {
             cout << "ENTERED RECTANGLE MODE\n";
         }
         if (first && is_key_pressed('A')) {
-            start = get_mouse_pos();
+            A = get_mouse_pos();
             cout << "Got first\n";
         }
         if (first && is_key_pressed('B')) {
-            end = get_mouse_pos();
+            B = get_mouse_pos();
+            cout << "Got first\n";
+        }
+        if (first && is_key_pressed('C')) {
+            C = get_mouse_pos();
             cout << "Less go\n";
-            rectangle(img, start, end, current_col);
+            triangle(img, A, B, C, current_col);
         }
     }
 
