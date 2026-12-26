@@ -1,6 +1,19 @@
+#include "myfuncs.h"
+#include "picture.h"
 #include "helper.h"
-#include "raylib.h"
+#include "my_colours.h"
+#include "reqfuncs.h"
+
+#include <iostream>
+#include <fstream>
+
+#include <cstdlib>
+#include <ctime>
 #include <vector>
+
+#include <raylib.h>
+
+using namespace std;
 
 static bool g_window_open = false;   // window currently open
 static bool g_window_closed = false; // window was closed: display() must not reopen it

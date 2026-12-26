@@ -6,6 +6,8 @@
 #include "picture.h"
 #include "my_colours.h"
 
+inline int g = 1, b = 2, r = 0;
+
 struct coord {
     int x;
     int y;
@@ -30,5 +32,7 @@ void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickne
 void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int num);
 void drawMultiNumbersChar(Picture &img, int posX, int posY, int fontsize, colour col, char value[100]);
 void drawMultiNumbersInt(Picture &img, int posX, int posY, int fontsize, colour col, int score);
+
+void colourPicker(Picture &img);
 
 #endif

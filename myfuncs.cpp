@@ -1,16 +1,20 @@
 //Jayyhan Suleman BSCS26002
 #include "myfuncs.h"
 #include "picture.h"
+#include "helper.h"
+#include "my_colours.h"
+#include "reqfuncs.h"
+
 #include <iostream>
 #include <fstream>
+
 #include <cstdlib>
+#include <ctime>
+#include <vector>
+
 #include <raylib.h>
 
 using namespace std;
-
-
-int g = 1, b = 2, r = 0;
-
 
 bool drawToPicture(const char filename[], Picture &img) {
     char data_header[54];
@@ -202,4 +206,39 @@ void drawMultiNumbersInt(Picture &img, int posX, int posY, int fontsize, colour 
         i -= 1;
     }
     drawMultiNumbersChar(img, posX, posY, fontsize, col, value);
+}
+
+void colourPicker(Picture &img) {
+    img.W = 765;
+    img.H = 780;
+
+    int redcol = 0, bluecol = 0, greencol = 0;
+
+    int y = 0;
+    int x = 0;
+
+    while (x < img.W) {
+        while (y < img.H) {
+            img.pic[y][x][r] = redcol;
+            img.pic[y][x][g] = greencol;
+            img.pic[y][x][b] = bluecol;
+            bluecol += 1;
+            if (bluecol > 255) {
+                bluecol = 0;
+                greencol += 1;
+                if (greencol > 255) {
+                    greencol = 0;
+                    redcol += 31;
+                    if (redcol > 256) {
+                        redcol = 255;
+                        bluecol = 255;
+                        greencol = 255; 
+                    }
+                }
+            }
+            y ++;
+        }
+        y = 0;
+        x++;
+    }
 }

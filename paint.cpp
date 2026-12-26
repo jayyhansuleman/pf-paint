@@ -1,25 +1,106 @@
+#include "myfuncs.h"
 #include "picture.h"
 #include "helper.h"
+#include "my_colours.h"
+#include "reqfuncs.h"
+
 #include <iostream>
+#include <fstream>
+
+#include <cstdlib>
+#include <ctime>
+#include <vector>
+
+#include <raylib.h>
+
 using namespace std;
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
-
+            // MAX SIZE 1000*1000
 int main() {
-    img.W = 400;
-    img.H = 300;
+    img.W = 600;
+    img.H = 500;
+
+    Position pos;
+    Position start;
+    Position end;
+
+    colour current_col = my_black;
+
+    bool first = false;
+    bool ColourPickerMode = false;
 
     int y = 0;
-    while (y < img.H) {
-        int x = 0;
-        while (x < img.W) {
-            img.pic[y][x][0] = 30;
-            img.pic[y][x][1] = 120;
-            img.pic[y][x][2] = 220;
-            x++;
+    int x = 0;
+    while (x < img.W) {
+        while (y < img.H) {
+            img.pic[y][x][r] = 255;
+            img.pic[y][x][g] = 255;
+            img.pic[y][x][b] = 255;
+            y ++;
         }
-        y++;
+        y = 0;
+        x++;
     }
+    x = 0;
+    while (x < img.W) {
+        while (y < 100) {
+            if (x >= 0 || y >= 0 || x < img.W || y < img.H) {
+                img.pic[y][x][r] = 0;
+                img.pic[y][x][g] = 0;
+                img.pic[y][x][b] = 0;
+            }
+            y += 1;
+        }
+        y = 0;
+        x += 1;
+    }
+    x = 10;
+    y = 10;
+    while (x < 60) {
+        while (y < 80) {
+            if (x >= 0 || y >= 0 || x < img.W || y < img.H) {
+                img.pic[y][x][r] = 178;
+                img.pic[y][x][g] = 178;
+                img.pic[y][x][b] = 178;
+            }
+            y += 1;
+        }
+        y = 10;
+        x += 1;
+    }
+    y = 15;
+    x = 15;
+    while (x < 55) {
+        while (y < 35) {
+            if (x >= 0 || y >= 0 || x < img.W || y < img.H) {
+                img.pic[y][x][r] = 255;
+                img.pic[y][x][g] = 0;
+                img.pic[y][x][b] = 0;
+            }
+            y += 1;
+        }
+        while (y < 55) {
+            if (x >= 0 || y >= 0 || x < img.W || y < img.H) {
+                img.pic[y][x][r] = 0;
+                img.pic[y][x][g] = 255;
+                img.pic[y][x][b] = 0;
+            }
+            y += 1;
+        }
+        while (y < 75) {
+            if (x >= 0 || y >= 0 || x < img.W || y < img.H) {
+                img.pic[y][x][r] = 0;
+                img.pic[y][x][g] = 0;
+                img.pic[y][x][b] = 255;
+            }
+            y += 1;
+        }
+        y = 15;
+        x += 1;
+    }
+    Picture original = img;
+    Picture temp = img;
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
@@ -31,14 +112,31 @@ int main() {
 
         // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed()) {
-            Position pos = get_mouse_pos();
+            pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
-                << " after " << get_time() << " seconds\n";
+                << " after " << get_time() << " seconds at colour rgb "
+                << (int)img.pic[pos.y][pos.x][r] << ", " << (int)img.pic[pos.y][pos.x][g] << ", " 
+                << (int)img.pic[pos.y][pos.x][b] << "\n";
+        }
+        if (is_mouse_left_down() && get_mouse_pos().x >= 10 && get_mouse_pos().x < 60 && get_mouse_pos().y >= 10 && get_mouse_pos().y < 80) {
+            temp = img;
+            colourPicker(img);
+            ColourPickerMode = true;
+        }
+        if (ColourPickerMode) {
+            if (is_key_pressed(257)) {
+                cout << "COlour picked\n";
+                pos = get_mouse_pos();
+                current_col = {(int)img.pic[pos.y][pos.x][g],(int)img.pic[pos.y][pos.x][b],(int)img.pic[pos.y][pos.x][r]};
+                img = temp;
+                ColourPickerMode ^= ColourPickerMode;
+                cout << img.H << img.W;
+            }
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down()) {
-            Position pos = get_mouse_pos();
+        if (is_key_down(32)) {
+            pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
             int dy = -2;
@@ -48,14 +146,27 @@ int main() {
                     int px = pos.x + dx;
                     int py = pos.y + dy;
                     if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
-                        img.pic[py][px][0] = 255;
-                        img.pic[py][px][1] = 255;
-                        img.pic[py][px][2] = 0;
+                        img.pic[py][px][r] = current_col.r;
+                        img.pic[py][px][g] = current_col.g;
+                        img.pic[py][px][b] = current_col.b;
                     }
                     dx++;
                 }
                 dy++;
             }
+        }
+        if (is_key_pressed('L')) {
+            first = true;
+            cout << "ENTERED LINE MODE\n";
+        }
+        if (first && is_key_pressed('A')) {
+            start = get_mouse_pos();
+            cout << "Got first\n";
+        }
+        if (first && is_key_pressed('B')) {
+            end = get_mouse_pos();
+            cout << "Less go\n";
+            line(img, start, end, my_black);
         }
     }
 
@@ -73,6 +184,7 @@ g++ -std=c++17 paint.cpp helper.cpp -o paint_app -I$(brew --prefix)/include -L$(
 ./paint_app
 
 Build and run on Linux:
-g++ -std=c++17 -O2 paint.cpp helper.cpp -o paint_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./paint_app
+g++ -std=c++17 -O2 paint.cpp helper.cpp myfuncs.cpp reqfuncs.cpp -o paint -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./paint
+
 */
