@@ -275,14 +275,17 @@ int read_number() {
 }
 
 void shape(Picture &img, colour col) {
-    //cout enter user points
+    cout << "enter how many points?\n";
+
     Position point[12] = {};
     int points = read_number();
+    cout << "Go to position you want and press P\n";
     int i = 0;
     while (i < points) {
         if (is_key_pressed('P')) {
             point[i] = get_mouse_pos();
             i += 1;
+            cout << "Drawn point " << i << " of " << points << ".\n";
         }
     }
     i = 1;
@@ -290,4 +293,5 @@ void shape(Picture &img, colour col) {
         line(img, point[i-1], point[i], col);
         i += 1;
     }
+    cout << "Made shape with " << points << " points.\n";
 }
