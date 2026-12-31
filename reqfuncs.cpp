@@ -25,7 +25,6 @@ border
 frame
 mirror
 text
-shape
 */
 
 void line(Picture &img, Position start, Position end, colour col) {
@@ -294,4 +293,37 @@ void shape(Picture &img, colour col) {
         i += 1;
     }
     cout << "Made shape with " << points << " points.\n";
+}
+
+void mirror(Picture &img) {
+    //VERTICAL MID LINE OF SYMMETRY ONLY
+    int mid;
+    int temp[3];
+    int x = 0, y= 100;
+    if (img.W % 2 == 0) {
+        mid = img.W / 2;
+    }
+    else {
+        mid = (img.W + 1) / 2;
+    }
+    x = mid + 1;
+
+    while ((mid + x) < img.W && (mid - x) >= 0) {
+        while (y < img.H) {
+            temp[r] = img.pic[mid + x][y][r];
+            temp[b] = img.pic[mid + x][y][b];
+            temp[g] = img.pic[mid + x][y][g];
+
+            img.pic[mid - x][y][r] = img.pic[mid + x][y][r];
+            img.pic[mid - x][y][b] = img.pic[mid + x][y][b];
+            img.pic[mid - x][y][g] = img.pic[mid + x][y][g];
+
+            img.pic[mid + x][y][r] = temp[r];
+            img.pic[mid + x][y][b] = temp[b];
+            img.pic[mid + x][y][g] = temp[g];
+            y += 1;
+        }
+        y = 100;
+        x += 1;
+    }
 }

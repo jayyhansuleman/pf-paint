@@ -18,5 +18,6 @@ void red(Picture &img);
 void grey(Picture &img);
 int read_number();
 void shape(Picture &img, colour col);
+void mirror(Picture &img);
 
 #endif
