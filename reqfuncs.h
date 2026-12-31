@@ -16,5 +16,7 @@ void arc(Picture &img, Position start, Position end, Position Ct, colour col);
 void tint(Picture &img, int tintmode);
 void red(Picture &img);
 void grey(Picture &img);
+int read_number();
+void shape(Picture &img, colour col);
 
 #endif

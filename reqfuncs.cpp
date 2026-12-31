@@ -26,10 +26,6 @@ frame
 mirror
 text
 shape
-read_number
-tint
-grey
-red
 */
 
 void line(Picture &img, Position start, Position end, colour col) {
@@ -256,5 +252,42 @@ void grey(Picture &img) {
         }
         x += 1;
         y = 0;
+    }
+}
+
+int read_number() {
+    int thenum = 0;
+    while (true) {
+        if (is_key_pressed('0')) thenum = (thenum *10) + 0;
+        if (is_key_pressed('1')) thenum = (thenum *10) + 1;
+        if (is_key_pressed('2')) thenum = (thenum *10) + 2;
+        if (is_key_pressed('3')) thenum = (thenum *10) + 3;
+        if (is_key_pressed('4')) thenum = (thenum *10) + 4;
+        if (is_key_pressed('5')) thenum = (thenum *10) + 5;
+        if (is_key_pressed('6')) thenum = (thenum *10) + 6;
+        if (is_key_pressed('7')) thenum = (thenum *10) + 7;
+        if (is_key_pressed('8')) thenum = (thenum *10) + 8;
+        if (is_key_pressed('9')) thenum = (thenum *10) + 9;
+
+        if(is_key_down(257)) break;
+    }
+    return thenum;
+}
+
+void shape(Picture &img, colour col) {
+    //cout enter user points
+    Position point[12] = {};
+    int points = read_number();
+    int i = 0;
+    while (i < points) {
+        if (is_key_pressed('P')) {
+            point[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    i = 1;
+    while (i < points) {
+        line(img, point[i-1], point[i], col);
+        i += 1;
     }
 }
