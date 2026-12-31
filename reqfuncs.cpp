@@ -21,13 +21,11 @@ using namespace std;
 stretch
 scale
 crop
-circle
 border
 frame
 mirror
 text
 shape
-arc
 read_number
 tint
 grey
@@ -194,5 +192,69 @@ void arc(Picture &img, Position start, Position end, Position Ct, colour col) {
         }
         y = mini.y;
         x += 1;
+    }
+}
+
+void tint(Picture &img, int tintmode) {
+    int x = 0, y =0;
+    int red, green, blue;
+    int l,m,n;
+    if (tintmode < 2) {
+        //blue
+        green = 0;
+        blue = 80;
+        red = 0;
+    }
+    if (tintmode == 2) {
+        //green
+        green = 80;
+        blue = 0;
+        red = 0;
+    }
+    if (tintmode > 2) {
+        //red
+        green = 0;
+        blue = 0;
+        red = 80;
+    }
+
+
+    while (x < img.W) {
+        while (y < img.H) {
+            l = img.pic[y][x][g] + green;
+            m = img.pic[y][x][b] + blue;
+            n = img.pic[y][x][r] + red;
+            if (l > 255) l = 255;
+            if (m > 255) m = 255;
+            if (n > 255) n = 255;
+            
+            img.pic[y][x][g] = l;
+            img.pic[y][x][b] = m;
+            img.pic[y][x][r] = n;
+            y += 1;
+        }
+        x += 1;
+        y = 0;
+    }
+}
+
+void red(Picture &img) {
+    tint(img, 3);
+}
+
+void grey(Picture &img) {
+    int x = 0, y =0;
+    int avg;
+    avg = (img.pic[y][x][g] + img.pic[y][x][b] + img.pic[y][x][r]) / 3;
+
+    while (x < img.W) {
+        while (y < img.H) {
+            img.pic[y][x][g] = avg;
+            img.pic[y][x][b] = avg;
+            img.pic[y][x][r] = avg;
+            y += 1;
+        }
+        x += 1;
+        y = 0;
     }
 }

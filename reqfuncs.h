@@ -13,4 +13,8 @@ void triangle(Picture &img, Position A, Position B, Position C, colour col);
 void circle(Picture &img, Position start, Position end, colour col);
 void arc(Picture &img, Position start, Position end, Position Ct, colour col);
 
+void tint(Picture &img, int tintmode);
+void red(Picture &img);
+void grey(Picture &img);
+
 #endif
