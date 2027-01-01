@@ -386,3 +386,23 @@ void crop(Picture &img) {
         }
     }
 }
+
+void text(Position point) {
+    cout << "Type your text. Press ENTER to end. Max 200 characters\n";
+    char tee[200] = {};
+    int i = 0;
+    char k;
+    while(i < 200) {
+        if (is_key_pressed(257)) {
+            break;
+        }
+        k = GetCharPressed();
+        if (k > 31 && k < 126) {
+            tee[i] = k;
+            i += 1;
+        }
+    }
+    BeginDrawing();
+    DrawText(tee, point.x, point.y, 4, BLACK);
+    EndDrawing();
+}
