@@ -4,7 +4,7 @@
 
 **Roll Number:** BSCS26002
 
-**Deadline:** 16 December 2026
+**Deadline:** 01 January 2027
 
 ---
 
@@ -48,19 +48,19 @@ Read `manual/manual.pdf` for the full project description.
 
 **Windows**: open `C:\raylib\w64devkit\w64devkit.exe`, `cd` into your project folder, then:
 ```
-g++ paint.cpp helper.cpp -o paint_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+g++ paint.cpp helper.cpp myfuncs.cpp reqfuncs.cpp -o paint_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
 ./paint_app.exe
 ```
 
 **macOS**: open Terminal, `cd` into your project folder, then:
 ```
-g++ -std=c++17 paint.cpp helper.cpp -o paint_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
+g++ -std=c++17 paint.cpp helper.cpp myfuncs.cpp reqfuncs.cpp -o paint_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
 ./paint_app
 ```
 
 **Linux**: open a terminal, `cd` into your project folder, then:
 ```
-g++ -std=c++17 paint.cpp helper.cpp -o paint_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+g++ -std=c++17 paint.cpp helper.cpp myfuncs.cpp reqfuncs.cpp -o paint_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 ./paint_app
 ```
 
@@ -122,17 +122,36 @@ will lose these marks.
 ## My Project (fill this in)
 
 **How to use my program (controls):**
+A - line
+S - rectangle
+D - triangle
+F - circle
+G - arc
+H - grey
+J - red
+K - tingreen
+L - tintblue
+Z - read_number
+X - shape
+C - mirror
+V - border
+B - crop
+N - text
+M - nothing yet
+Q - Quit
 
+While in normal mode, press left mouse button and move to paint.
+Press the tri-colour button in banner to enter Colour picker mode. Press any space to get rgb value. Press ENTER to select a new colour.
 - 
 
 **Features that work:**
-
+All functions listed above
 - 
 
 **Extra features (bonus):**
-
+ColourPickerMode
 - 
 
 **Known problems / things that do not work:**
-
+Many
 - 

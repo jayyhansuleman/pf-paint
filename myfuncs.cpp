@@ -8,10 +8,6 @@
 #include <iostream>
 #include <fstream>
 
-#include <cstdlib>
-#include <ctime>
-#include <vector>
-
 #include <raylib.h>
 
 using namespace std;

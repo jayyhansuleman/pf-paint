@@ -7,10 +7,6 @@
 #include <iostream>
 #include <fstream>
 
-#include <cstdlib>
-#include <ctime>
-#include <vector>
-
 #include <raylib.h>
 
 using namespace std;
@@ -111,7 +107,7 @@ int main() {
         if (is_mouse_left_pressed()) {
             pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
-                << " after " << get_time() << " seconds at colour rgb "
+                << " at colour rgb "
                 << (int)img.pic[pos.y][pos.x][r] << ", " << (int)img.pic[pos.y][pos.x][g] << ", " 
                 << (int)img.pic[pos.y][pos.x][b] << "\n";
         }
