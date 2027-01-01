@@ -23,7 +23,6 @@ scale
 crop
 border
 frame
-mirror
 text
 */
 
@@ -325,5 +324,65 @@ void mirror(Picture &img) {
         }
         y = 100;
         x += 1;
+    }
+}
+
+void crop(Picture &img) {
+    Picture copy = img;
+    cout << "Go to the max and min of crop bounding box and press A\n";
+    Position points[2];
+    int i = 0;
+    while (i < 2) {
+        if (is_key_pressed('A')) {
+            points[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    rectangle(img, points[0], points[1], my_black);
+    cout << "Press ENTER to confirm bounding box. Press ESC to cancel cropping\n";
+    while (true) {
+        if (is_key_pressed(257)) {
+            int x = 0, y = 0;
+            Picture newe;
+            newe.H = points[1].y - points[0].y;
+            if (newe.H < 0) newe.H *= -1; 
+            newe.W = points[1].x - points[0].x;
+            if (newe.W < 0) newe.W *= -1;
+            Position start;
+            if (points[1].x >= points[0].x) start.x = points[0].x;
+            else start.x = points[1].x;
+            if (points[1].y >= points[0].y) start.y = points[0].y;
+            else start.y = points[1].y;
+
+            //border(img, start, end, my_black);
+            x = 80;
+            while (x < img.H) {
+                while (y < img.W) {
+                    img.pic[x][y][r] = 0;
+                    img.pic[x][y][r] = 0;
+                    img.pic[x][y][r] = 0;
+                    y += 1;
+                }
+                y = 0;
+                x += 1;
+            }
+            x = 0;
+            while (x < newe.H) {
+                while (y < newe.W) {
+                    img.pic[start.x + x][start.y + y][r] = copy.pic[start.x + x][start.y + y][r];
+                    img.pic[start.x + x][start.y + y][b] = copy.pic[start.x + x][start.y + y][b];
+                    img.pic[start.x + x][start.y + y][g] = copy.pic[start.x + x][start.y + y][g];
+                    y += 1;
+                }
+                y = 0;
+                x += 1;
+            }
+            
+            break;
+        }
+        if (is_key_pressed(256)) {
+            img = copy;
+            break;
+        }
     }
 }
