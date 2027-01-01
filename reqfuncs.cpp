@@ -31,6 +31,7 @@ void line(Picture &img, colour col) {
     while (i < 2) {
         if (is_key_pressed('P')) {
             points[i] = get_mouse_pos();
+            cout << "Got point\n";
             i += 1;
         }
     }

@@ -123,7 +123,6 @@ int main() {
                 current_col = {(int)img.pic[pos.y][pos.x][g],(int)img.pic[pos.y][pos.x][b],(int)img.pic[pos.y][pos.x][r]};
                 img = temp;
                 ColourPickerMode ^= ColourPickerMode;
-                cout << img.H << img.W;
             }
             if (is_key_pressed(256)) {
                 cout << "Leaving Colour Picker Mode\n";
