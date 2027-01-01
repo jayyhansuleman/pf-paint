@@ -22,17 +22,10 @@ int main() {
     img.H = 500;
 
     Position pos;
-    Position start;
-    Position end;
-    Position A, B, C;
 
     colour current_col = my_black;
 
-    bool first = false;
     bool ColourPickerMode = false;
-    bool RectangleMode = false;
-    bool TriangleMode = false;
-    bool FillMode = false;
 
     int y = 0;
     int x = 0;
@@ -144,7 +137,7 @@ int main() {
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_key_down(32)) {
+        if (!ColourPickerMode && is_mouse_left_down()) {
             pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
@@ -164,39 +157,56 @@ int main() {
                 dy++;
             }
         }
-        if (is_key_pressed('R')) {
-            RectangleMode = true;
-            cout << "ENTERED RECTANGLE MODE\n";
+        if (!ColourPickerMode && is_key_pressed('A')) {
+            line(img, current_col);
         }
-        if (is_key_pressed('T')) {
-            TriangleMode = true;
-            cout << "ENTERED TRIANGLE MODE\n";
+        if (!ColourPickerMode && is_key_pressed('S')) {
+            rectangle(img, current_col);
         }
-        if (TriangleMode && is_key_pressed('A')) {
-            A = get_mouse_pos();
-            cout << "Got first\n";
+        if (!ColourPickerMode && is_key_pressed('D')) {
+           triangle(img, current_col);
         }
-        if (TriangleMode && is_key_pressed('B')) {
-            B = get_mouse_pos();
-            cout << "Got sec\n";
+        if (!ColourPickerMode && is_key_pressed('F')) {
+            circle(img, current_col);
         }
-        if (TriangleMode && is_key_pressed('C')) {
-            C = get_mouse_pos();
-            cout << "Less go\n";
-            arc(img,A,B,C,current_col);
-            //triangleFill(img, A, B, C, current_col);
-            TriangleMode = false;
+        if (!ColourPickerMode && is_key_pressed('G')) {
+            arc(img, current_col);
         }
-        if (RectangleMode && is_key_pressed('A')) {
-            A = get_mouse_pos();
-            cout << "Got first\n";
+        if (!ColourPickerMode && is_key_pressed('H')) {
+           grey(img);
         }
-        if (RectangleMode && is_key_pressed('B')) {
-            B = get_mouse_pos();
-            cout << "Less go\n";
-            circle(img,A,B,current_col);
-            //triangleFill(img, A, B, C, current_col);
-            RectangleMode = false;
+        if (!ColourPickerMode && is_key_pressed('J')) {
+            red(img);
+        }
+        if (!ColourPickerMode && is_key_pressed('K')) {
+            tintgreen(img);
+        }
+        if (!ColourPickerMode && is_key_pressed('L')) {
+            tintblue(img);
+        }
+        if (!ColourPickerMode && is_key_pressed('Z')) {
+            read_number();
+        }
+        if (!ColourPickerMode && is_key_pressed('X')) {
+            shape(img, current_col);
+        }
+        if (!ColourPickerMode && is_key_pressed('C')) {
+            mirror(img);
+        }
+        if (!ColourPickerMode && is_key_pressed('V')) {
+            temp = img;
+            temp.H = img.H - 150;
+            temp.W = img.W - 150;
+            border(img, temp);
+        }
+        if (!ColourPickerMode && is_key_pressed('B')) {
+            crop(img);
+        }
+        if (!ColourPickerMode && is_key_pressed('N')) {
+            text();
+        }
+        if (!ColourPickerMode && is_key_pressed('M')) {
+            //draw bmp!
         }
     }
 

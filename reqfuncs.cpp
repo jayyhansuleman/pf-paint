@@ -20,19 +20,26 @@ using namespace std;
 /*
 stretch
 scale
-crop
-border
 frame
-text
 */
 
-void line(Picture &img, Position start, Position end, colour col) {
+void line(Picture &img, colour col) {
     int y = 0;
     int x = 0;
     long long n = 0;
     int range = 300;
+    cout << "Go to points between which you want to draw line, position mouse and press P\n";
+    Position points[2];
+    int i = 0;
+    while (i < 2) {
+        if (is_key_pressed('P')) {
+            points[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    Position start = points[0];
+    Position end = points[1];
 
-    cout << "Coordinates: (" << start.x << ", " << start.y << "), ("  << end.x << ", " << end.y << ")\n";
     Position greaters, lessers;
     if (start.x >= end.x) {
         greaters.x = start.x;
@@ -67,7 +74,19 @@ void line(Picture &img, Position start, Position end, colour col) {
     }
 } 
 
-void rectangle(Picture &img, Position start, Position end, colour col) {
+void rectangle(Picture &img, colour col) {
+    cout << "Go to points between which you want to draw the rectangle's diagonal line, position mouse and press P\n";
+    Position points[2];
+    int i = 0;
+    while (i < 2) {
+        if (is_key_pressed('P')) {
+            points[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    Position start = points[0];
+    Position end = points[1];
+
     Position greaters, lessers;
     if (start.x >= end.x) {
         greaters.x = start.x;
@@ -94,17 +113,37 @@ void rectangle(Picture &img, Position start, Position end, colour col) {
     drawVerticalLine(img, greaters.x, greaters.y, height, 3, col);
 }
 
-void triangle(Picture &img, Position At, Position Bt, Position Ct, colour col) {
-    line(img, At, Bt, col);
-    line(img, Ct, Bt, col);
-    line(img, Ct, At, col);
+void triangle(Picture &img, colour col) {
+    cout << "Go to points at 3 vertices of triangle, position mouse and press P\n";
+    Position points[3];
+    int i = 0;
+    while (i < 3) {
+        if (is_key_pressed('P')) {
+            points[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    myline(img, points[0], points[1], col);
+    myline(img, points[2], points[1], col);
+    myline(img, points[2], points[0], col);
 }
 
-void circle(Picture &img, Position start, Position end, colour col) {
+void circle(Picture &img, colour col) {
     int y = 0;
     int x = 0;
     long long n = 0;
     int range = 300;
+    cout << "Go to points between which you want diameter of circle, position mouse and press P\n";
+    Position points[2];
+    int i = 0;
+    while (i < 2) {
+        if (is_key_pressed('P')) {
+            points[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    Position start = points[0];
+    Position end = points[1];
 
     int rad  = (int)(sqrt((start.x - end.x)*(start.x - end.x) + (start.y - end.y)*(start.y - end.y)) / 2);
     Position mini, maxi;
@@ -137,11 +176,23 @@ void circle(Picture &img, Position start, Position end, colour col) {
     }
 }
 
-void arc(Picture &img, Position start, Position end, Position Ct, colour col) {
+void arc(Picture &img, colour col) {
     int y = 0;
     int x = 0;
     long long n = 0;
     int range = 300;
+    cout << "Go to points between which you want the two points the arc to be between, and a third point in direction relative you want arc, position mouse and press P\n";
+    Position points[3];
+    int i = 0;
+    while (i < 3) {
+        if (is_key_pressed('P')) {
+            points[i] = get_mouse_pos();
+            i += 1;
+        }
+    }
+    Position start = points[0];
+    Position end = points[1];
+    Position Ct = points[2];
 
     bool cond;
     if (RelationToLine(Ct, start, end) == 'R') {cond = true;}
@@ -254,6 +305,7 @@ void grey(Picture &img) {
 }
 
 int read_number() {
+    cout << "Type a number. Press ENTER when done.\n";
     int thenum = 0;
     while (true) {
         if (is_key_pressed('0')) thenum = (thenum *10) + 0;
@@ -288,7 +340,7 @@ void shape(Picture &img, colour col) {
     }
     i = 1;
     while (i < points) {
-        line(img, point[i-1], point[i], col);
+        myline(img, point[i-1], point[i], col);
         i += 1;
     }
     cout << "Made shape with " << points << " points.\n";
@@ -327,9 +379,38 @@ void mirror(Picture &img) {
     }
 }
 
+void border(Picture &img, Picture small) {
+    int x = 0, y = 0;
+    Picture temp = img;
+    x = 80;
+    while (x < img.H) {
+        while (y < img.W) {
+            img.pic[x][y][r] = 0;
+            img.pic[x][y][r] = 0;
+            img.pic[x][y][r] = 0;
+            y += 1;
+        }
+        y = 0;
+        x += 1;
+    }
+    x = 0;
+    int minx = (img.H - 80 - small.H) / 2;
+    int ymin = (img.W - small.W) / 2;
+    while (x < small.H) {
+        while (y < small.W) {
+            img.pic[minx + x][ymin + y][r] = small.pic[x][y][r];   
+            img.pic[minx + x][ymin + y][b] = small.pic[x][y][b];
+            img.pic[minx + x][ymin + y][g] = small.pic[x][y][g];
+            y += 1;
+        }
+        y = 0;
+        x += 1;
+    }
+}
+
 void crop(Picture &img) {
     Picture copy = img;
-    cout << "Go to the max and min of crop bounding box and press A\n";
+    cout << "Go to the max and min of crop bounding box and press P: ";
     Position points[2];
     int i = 0;
     while (i < 2) {
@@ -338,7 +419,7 @@ void crop(Picture &img) {
             i += 1;
         }
     }
-    rectangle(img, points[0], points[1], my_black);
+    myrectangle(img, points[0], points[1], my_black);
     cout << "Press ENTER to confirm bounding box. Press ESC to cancel cropping\n";
     while (true) {
         if (is_key_pressed(257)) {
@@ -355,28 +436,19 @@ void crop(Picture &img) {
             else start.y = points[1].y;
 
             //border(img, start, end, my_black);
-            x = 80;
-            while (x < img.H) {
-                while (y < img.W) {
-                    img.pic[x][y][r] = 0;
-                    img.pic[x][y][r] = 0;
-                    img.pic[x][y][r] = 0;
-                    y += 1;
-                }
-                y = 0;
-                x += 1;
-            }
+            
             x = 0;
             while (x < newe.H) {
                 while (y < newe.W) {
-                    img.pic[start.x + x][start.y + y][r] = copy.pic[start.x + x][start.y + y][r];
-                    img.pic[start.x + x][start.y + y][b] = copy.pic[start.x + x][start.y + y][b];
-                    img.pic[start.x + x][start.y + y][g] = copy.pic[start.x + x][start.y + y][g];
+                    newe.pic[x][y][r] = copy.pic[start.x + x][start.y + y][r];
+                    newe.pic[x][y][b] = copy.pic[start.x + x][start.y + y][b];
+                    newe.pic[x][y][g] = copy.pic[start.x + x][start.y + y][g];
                     y += 1;
                 }
                 y = 0;
                 x += 1;
             }
+            border(img, newe);
             
             break;
         }
@@ -387,7 +459,15 @@ void crop(Picture &img) {
     }
 }
 
-void text(Position point) {
+void text() {
+    cout << "Click Position for text box\n";
+    Position point;
+    while (true) {
+        if (is_mouse_left_pressed()) {
+            point = get_mouse_pos();
+            break;
+        }
+    }
     cout << "Type your text. Press ENTER to end. Max 200 characters\n";
     char tee[200] = {};
     int i = 0;
