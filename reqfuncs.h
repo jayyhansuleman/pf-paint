@@ -6,7 +6,7 @@
 #include "my_colours.h"
 #include "helper.h"
 
-void line(Picture &img, colour col);
+void line(Picture &img, Position start, Position end, colour col);
 void rectangle(Picture &img, colour col);
 void triangle(Picture &img, colour col);
 

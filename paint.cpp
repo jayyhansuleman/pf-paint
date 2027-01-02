@@ -18,6 +18,9 @@ int main() {
     img.H = 500;
 
     Position pos;
+    Position point[12] = {};
+    int points = 0;
+    int p = 0;
 
     colour current_col = my_black;
 
@@ -135,11 +138,6 @@ int main() {
                 img = temp;
                 ColourPickerMode ^= ColourPickerMode;
             }
-            if (is_key_pressed(256)) {
-                cout << "Leaving Colour Picker Mode\n";
-                img = temp;
-                ColourPickerMode ^= ColourPickerMode;
-            }
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
@@ -165,10 +163,21 @@ int main() {
         }
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('A')) {
             lineMode = true;
+            cout << "Go to points between which you want to draw line, position mouse and press P\n";
+            points = 2;
+            p = 0;
         }
-        if (lineMode && (!ColourPickerMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
-            line(img, current_col);
-            lineMode = false;
+        if (lineMode) {
+            if (is_key_pressed('P')) {
+                point[p] = get_mouse_pos();
+                cout << "Got point\n";
+                p += 1;
+            }
+            if (p == points) {
+                line(img, point[0], point[1], current_col);
+            
+                lineMode = false;
+            }
         }
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('S')) {
             rectangleMode = true;
@@ -255,6 +264,8 @@ int main() {
             //ESC
             if (ColourPickerMode) {
                 ColourPickerMode = false;
+                cout << "Leaving Colour Picker Mode\n";
+                img = temp;
             }
             if (lineMode) {
                 lineMode = false;

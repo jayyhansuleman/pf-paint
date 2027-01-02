@@ -20,23 +20,11 @@ scale
 frame
 */
 
-void line(Picture &img, colour col) {
+void line(Picture &img, Position start, Position end, colour col) {
     int y = 0;
     int x = 0;
     long long n = 0;
     int range = 300;
-    cout << "Go to points between which you want to draw line, position mouse and press P\n";
-    Position points[2];
-    int i = 0;
-    while (i < 2) {
-        if (is_key_pressed('P')) {
-            points[i] = get_mouse_pos();
-            cout << "Got point\n";
-            i += 1;
-        }
-    }
-    Position start = points[0];
-    Position end = points[1];
 
     Position greaters, lessers;
     if (start.x >= end.x) {
