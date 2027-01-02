@@ -22,6 +22,17 @@ int main() {
     colour current_col = my_black;
 
     bool ColourPickerMode = false;
+    bool lineMode = false;
+    bool circleMode = false;
+    bool arcMode = false;
+    bool triangleMode = false;
+    bool rectangleMode = false;
+    bool shapeMode = false;
+    bool read_numberMode = false;
+    bool cropMode = false;
+    bool textMode = false;
+    //if (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)
+
 
     int y = 0;
     int x = 0;
@@ -111,12 +122,12 @@ int main() {
                 << (int)img.pic[pos.y][pos.x][r] << ", " << (int)img.pic[pos.y][pos.x][g] << ", " 
                 << (int)img.pic[pos.y][pos.x][b] << "\n";
         }
-        if (!ColourPickerMode && is_mouse_left_down() && get_mouse_pos().x >= 10 && get_mouse_pos().x < 60 && get_mouse_pos().y >= 10 && get_mouse_pos().y < 80) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_mouse_left_down() && get_mouse_pos().x >= 10 && get_mouse_pos().x < 60 && get_mouse_pos().y >= 10 && get_mouse_pos().y < 80) {
             temp = img;
             colourPicker(img);
             ColourPickerMode = true;
         }
-        if (ColourPickerMode) {
+        if (ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) {
             if (is_key_pressed(257)) {
                 cout << "COlour picked\n";
                 pos = get_mouse_pos();
@@ -132,7 +143,7 @@ int main() {
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (!ColourPickerMode && is_mouse_left_down()) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_mouse_left_down()) {
             pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
@@ -152,56 +163,126 @@ int main() {
                 dy++;
             }
         }
-        if (!ColourPickerMode && is_key_pressed('A')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('A')) {
+            lineMode = true;
+        }
+        if (lineMode && (!ColourPickerMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
             line(img, current_col);
+            lineMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('S')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('S')) {
+            rectangleMode = true;
+        }
+        if (rectangleMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
             rectangle(img, current_col);
+            rectangleMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('D')) {
-           triangle(img, current_col);
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('D')) {
+            triangleMode = true;
         }
-        if (!ColourPickerMode && is_key_pressed('F')) {
+        if (triangleMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
+            triangle(img, current_col);
+            triangleMode = false;
+        }
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('F')) {
+            circleMode = true;
+        }
+        if (circleMode && (!ColourPickerMode && !lineMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
             circle(img, current_col);
+            circleMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('G')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('G')) {
+            arcMode = true;
+        }
+        if (arcMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
             arc(img, current_col);
+            arcMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('H')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('H')) {
            grey(img);
         }
-        if (!ColourPickerMode && is_key_pressed('J')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('J')) {
             red(img);
         }
-        if (!ColourPickerMode && is_key_pressed('K')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('K')) {
             tintgreen(img);
         }
-        if (!ColourPickerMode && is_key_pressed('L')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('L')) {
             tintblue(img);
         }
-        if (!ColourPickerMode && is_key_pressed('Z')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('Z')) {
+            read_numberMode = true;
+        }
+        if (read_numberMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !cropMode && !textMode)) {
             read_number();
+            read_numberMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('X')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('X')) {
+            shapeMode = true;
+        }
+        if (shapeMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !read_numberMode && !cropMode && !textMode)) {
             shape(img, current_col);
+            shapeMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('C')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('C')) {
             mirror(img);
         }
-        if (!ColourPickerMode && is_key_pressed('V')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('V')) {
             temp = img;
             temp.H = img.H - 150;
             temp.W = img.W - 150;
             border(img, temp);
         }
-        if (!ColourPickerMode && is_key_pressed('B')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('B')) {
+            cropMode = true;
+        }
+        if (cropMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !textMode)) {
             crop(img);
+            cropMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('N')) {
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('N')) {
+            textMode = true;
+        }
+        if (textMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode)) {
             text();
+            textMode = false;
         }
-        if (!ColourPickerMode && is_key_pressed('M')) {
+
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('M')) {
             //draw bmp!
+        }
+        if (is_key_pressed(256)) {
+            //ESC
+            if (ColourPickerMode) {
+                ColourPickerMode = false;
+            }
+            if (lineMode) {
+                lineMode = false;
+            }
+            if (circleMode) {
+                circleMode = false;
+            }
+            if (arcMode) {
+                arcMode = false;
+            }
+            if (triangleMode) {
+                triangleMode = false;
+            }
+            if (rectangleMode) {
+                rectangleMode = false;
+            }
+            if (shapeMode) {
+                shapeMode = false;
+            }
+            if (read_numberMode) {
+                read_numberMode = false;
+            }
+            if (cropMode) {
+                cropMode = false;
+            }
+            if (textMode) {
+                textMode = false;
+            }
         }
     }
 
