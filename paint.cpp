@@ -181,32 +181,70 @@ int main() {
         }
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('S')) {
             rectangleMode = true;
+            cout << "Go to points between which you want to draw the rectangle's diagonal line, position mouse and press P\n";
+            points = 2;
+            p = 0;
         }
-        if (rectangleMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
-            rectangle(img, current_col);
-            rectangleMode = false;
+        if (rectangleMode) {
+            if (is_key_pressed('P')) {
+                point[p] = get_mouse_pos();
+                p += 1;
+            }
+            if (p == points) {
+                rectangle(img,point[0], point[1], current_col);
+                rectangleMode = false;
+            }
         }
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('D')) {
             triangleMode = true;
+            cout << "Go to points at 3 vertices of triangle, position mouse and press P\n";
+            p = 0;
+            points = 3;
         }
-        if (triangleMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
-            triangle(img, current_col);
-            triangleMode = false;
+        if (triangleMode) {
+            if (is_key_pressed('P')) {
+                point[p] = get_mouse_pos();
+                p += 1;
+            }
+            if (p == points) {
+                triangle(img, point, current_col);
+                triangleMode = false;
+            }
         }
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('F')) {
             circleMode = true;
+            cout << "Go to points between which you want diameter of circle, position mouse and press P\n";
+            p = 0;
+            points = 2;
         }
-        if (circleMode && (!ColourPickerMode && !lineMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
-            circle(img, current_col);
-            circleMode = false;
+        if (circleMode) {
+            if (is_key_pressed('P')) {
+                point[p] = get_mouse_pos();
+                p += 1;
+            }
+            if (p == points) {
+                circle(img, point[0], point[1], current_col);
+                circleMode = false;
+            }
         }
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('G')) {
             arcMode = true;
+            cout << "Go to points between which you want the two points the arc to be between, and a third point in direction relative you want arc, position mouse and press P\n";
+            p = 0;
+            points = 3;
         }
         if (arcMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode)) {
-            arc(img, current_col);
-            arcMode = false;
+            if (is_key_pressed('P')) {
+                point[p] = get_mouse_pos();
+                p += 1;
+            }
+            if (p == points) {
+                arc(img, point, current_col);
+                arcMode = false;
+            }
         }
+
+
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('H')) {
            grey(img);
         }
@@ -219,20 +257,8 @@ int main() {
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('L')) {
             tintblue(img);
         }
-        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('Z')) {
-            read_numberMode = true;
-        }
-        if (read_numberMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !cropMode && !textMode)) {
-            read_number();
-            read_numberMode = false;
-        }
-        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('X')) {
-            shapeMode = true;
-        }
-        if (shapeMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !read_numberMode && !cropMode && !textMode)) {
-            shape(img, current_col);
-            shapeMode = false;
-        }
+        
+        
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('C')) {
             mirror(img);
         }
@@ -242,6 +268,8 @@ int main() {
             temp.W = img.W - 150;
             border(img, temp);
         }
+
+
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('B')) {
             cropMode = true;
         }
@@ -249,12 +277,29 @@ int main() {
             crop(img);
             cropMode = false;
         }
+
+        
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('N')) {
             textMode = true;
         }
         if (textMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode)) {
             text();
             textMode = false;
+        }
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('Z')) {
+            read_numberMode = true;
+        }
+        if (read_numberMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !cropMode && !textMode)) {
+            read_number();
+            read_numberMode = false;
+        }
+        if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('X')) {
+            shapeMode = true;
+            p = 0;
+        }
+        if (shapeMode && (!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !read_numberMode && !cropMode && !textMode)) {
+            shape(img, current_col);
+            shapeMode = false;
         }
 
         if ((!ColourPickerMode && !lineMode && !circleMode && !arcMode && !triangleMode && !rectangleMode && !shapeMode && !read_numberMode && !cropMode && !textMode) && is_key_pressed('M')) {

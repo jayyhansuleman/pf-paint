@@ -60,19 +60,8 @@ void line(Picture &img, Position start, Position end, colour col) {
     }
 } 
 
-void rectangle(Picture &img, colour col) {
-    cout << "Go to points between which you want to draw the rectangle's diagonal line, position mouse and press P\n";
-    Position points[2];
-    int i = 0;
-    while (i < 2) {
-        if (is_key_pressed('P')) {
-            points[i] = get_mouse_pos();
-            i += 1;
-        }
-    }
-    Position start = points[0];
-    Position end = points[1];
-
+void rectangle(Picture &img, Position start, Position end, colour col) {
+    
     Position greaters, lessers;
     if (start.x >= end.x) {
         greaters.x = start.x;
@@ -99,37 +88,17 @@ void rectangle(Picture &img, colour col) {
     drawVerticalLine(img, greaters.x, greaters.y, height, 3, col);
 }
 
-void triangle(Picture &img, colour col) {
-    cout << "Go to points at 3 vertices of triangle, position mouse and press P\n";
-    Position points[3];
-    int i = 0;
-    while (i < 3) {
-        if (is_key_pressed('P')) {
-            points[i] = get_mouse_pos();
-            i += 1;
-        }
-    }
-    myline(img, points[0], points[1], col);
-    myline(img, points[2], points[1], col);
-    myline(img, points[2], points[0], col);
+void triangle(Picture &img, Position points[12], colour col) {
+    line(img, points[0], points[1], col);
+    line(img, points[2], points[1], col);
+    line(img, points[2], points[0], col);
 }
 
-void circle(Picture &img, colour col) {
+void circle(Picture &img, Position start, Position end, colour col) {
     int y = 0;
     int x = 0;
     long long n = 0;
     int range = 300;
-    cout << "Go to points between which you want diameter of circle, position mouse and press P\n";
-    Position points[2];
-    int i = 0;
-    while (i < 2) {
-        if (is_key_pressed('P')) {
-            points[i] = get_mouse_pos();
-            i += 1;
-        }
-    }
-    Position start = points[0];
-    Position end = points[1];
 
     int rad  = (int)(sqrt((start.x - end.x)*(start.x - end.x) + (start.y - end.y)*(start.y - end.y)) / 2);
     Position mini, maxi;
@@ -162,20 +131,12 @@ void circle(Picture &img, colour col) {
     }
 }
 
-void arc(Picture &img, colour col) {
+void arc(Picture &img, Position points[12], colour col) {
     int y = 0;
     int x = 0;
     long long n = 0;
     int range = 300;
-    cout << "Go to points between which you want the two points the arc to be between, and a third point in direction relative you want arc, position mouse and press P\n";
-    Position points[3];
-    int i = 0;
-    while (i < 3) {
-        if (is_key_pressed('P')) {
-            points[i] = get_mouse_pos();
-            i += 1;
-        }
-    }
+    
     Position start = points[0];
     Position end = points[1];
     Position Ct = points[2];
@@ -326,7 +287,7 @@ void shape(Picture &img, colour col) {
     }
     i = 1;
     while (i < points) {
-        myline(img, point[i-1], point[i], col);
+        line(img, point[i-1], point[i], col);
         i += 1;
     }
     cout << "Made shape with " << points << " points.\n";
@@ -405,7 +366,7 @@ void crop(Picture &img) {
             i += 1;
         }
     }
-    myrectangle(img, points[0], points[1], my_black);
+    rectangle(img, points[0], points[1], my_black);
     cout << "Press ENTER to confirm bounding box. Press ESC to cancel cropping\n";
     while (true) {
         if (is_key_pressed(257)) {

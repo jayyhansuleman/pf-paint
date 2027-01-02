@@ -39,8 +39,6 @@ void Fill(Picture &img, Position At, Position Bt, Position Ct, colour col);
 
 char RelationToLine(Position P, Position La, Position Lb); //Up = Left = L ... Down = Right = R
 
-void myline(Picture &img, Position start, Position end, colour col);
-void myrectangle(Picture &img, Position start, Position end, colour col);
 
 void tintgreen(Picture &img);
 void tintblue(Picture &img);

@@ -7,11 +7,11 @@
 #include "helper.h"
 
 void line(Picture &img, Position start, Position end, colour col);
-void rectangle(Picture &img, colour col);
-void triangle(Picture &img, colour col);
+void rectangle(Picture &img, Position start, Position end, colour col);
+void triangle(Picture &img,Position points[12], colour col);
 
-void circle(Picture &img, colour col);
-void arc(Picture &img, colour col);
+void circle(Picture &img, Position start, Position end, colour col);
+void arc(Picture &img,Position points[12], colour col);
 
 void tint(Picture &img, int tintmode);
 void red(Picture &img);
